@@ -19,7 +19,13 @@
             @foreach($products as $product)
                 <tr>
                     <td>{{ $product->name }}</td>
-                    <td>{{ $product->quantity }}</td>
+                    <td>
+                        <span id="quantity-{{ $product->id }}">{{ $product->quantity }}</span>
+
+                        <!-- AJAX pogas -->
+                        <button type="button" onclick="changeQuantity({{ $product->id }}, 'increase')">+</button>
+                        <button type="button" onclick="changeQuantity({{ $product->id }}, 'decrease')">−</button>
+                    </td>
                     <td>{{ $product->expiration_date?->format('d.m.Y') ?? '—' }}</td>
                     <td>{{ ucfirst($product->status) }}</td>
                     <td>
