@@ -16,4 +16,12 @@ Route::post('/products', [ProductController::class, 'store'])->name('products.st
 Route::put('/products/{product}', [ProductController::class, 'update'])->name('products.update');
 Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
 
+Route::post('/products/{product}/increase', [ProductController::class, 'increaseQuantity'])
+    ->name('products.increase');
+
+Route::post('/products/{product}/decrease', [ProductController::class, 'decreaseQuantity'])
+    ->name('products.decrease');
+
+
+
 
