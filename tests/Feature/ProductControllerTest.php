@@ -81,4 +81,57 @@ class ProductControllerTest extends TestCase
         $response->assertRedirect();
         $this->assertDatabaseMissing('products', ['id' => $product->id]);
     }
+
+    /** @test */
+    public function test_it_can_increase_product_quantity()
+    {
+        $product = Product::factory()->create(['quantity' => 5]);
+
+        $response = $this->post(route('products.increase', $product), [
+            'amount' => 3,
+        ]);
+
+        $response->assertRedirect(route('products.index'));
+        $this->assertEquals(8, $product->fresh()->quantity);
+    }
+
+    /** @test */
+    public function test_it_can_decrease_product_quantity()
+    {
+        $product = Product::factory()->create(['quantity' => 10]);
+
+        $response = $this->post(route('products.decrease', $product), [
+            'amount' => 4,
+        ]);
+
+        $response->assertRedirect(route('products.index'));
+        $this->assertEquals(6, $product->fresh()->quantity);
+    }
+
+    /** @test */
+    public function test_it_cannot_decrease_below_zero()
+    {
+        $product = Product::factory()->create(['quantity' => 2]);
+
+        $response = $this->post(route('products.decrease', $product), [
+            'amount' => 5,
+        ]);
+
+        $response->assertRedirect(route('products.index'));
+        $response->assertSessionHas('error');
+        $this->assertEquals(2, $product->fresh()->quantity); // unchanged
+    }
+
+    /** @test */
+    public function test_it_can_set_product_quantity()
+    {
+        $product = Product::factory()->create(['quantity' => 5]);
+
+        $response = $this->post(route('products.set', $product), [
+            'quantity' => 12,
+        ]);
+
+        $response->assertRedirect(route('products.index'));
+        $this->assertEquals(12, $product->fresh()->quantity);
+    }
 }
