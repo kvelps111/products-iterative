@@ -30,7 +30,7 @@ class ProductController extends Controller
 
         $product = Product::create($data);
 
-         return redirect()->route('products.index')
+        return redirect()->route('products.index')
             ->with('success', 'Produkts veiksmīgi izveidots!');
     }
 
@@ -54,12 +54,47 @@ class ProductController extends Controller
             'status' => 'required|string|in:active,inactive',
         ]);
 
-        $product->update($data);
+        $product->fill($data);
+        
+        $product->save();
 
         return redirect()->route('products.show', $product)
             ->with('success', 'Produkts veiksmīgi atjaunināts!');
     }
 
+    // 🔹 AJAX endpoints
+    public function increaseQuantity(Request $request, Product $product)
+    {
+        $data = $request->validate(['amount' => 'required|integer|min:1']);
+        $product->increaseQuantity($data['amount']);
+
+        return response()->json([
+            'success' => true,
+            'quantity' => $product->quantity,
+        ]);
+    }
+
+    public function decreaseQuantity(Request $request, Product $product)
+    {
+        $data = $request->validate(['amount' => 'required|integer|min:1']);
+
+        try {
+            $product->decreaseQuantity($data['amount']);
+        } catch (\InvalidArgumentException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+                'quantity' => $product->quantity,
+            ], 400);
+        }
+
+        return response()->json([
+            'success' => true,
+            'quantity' => $product->quantity,
+        ]);
+    }
+
+    
     public function destroy(Product $product)
     {
         $product->delete();
