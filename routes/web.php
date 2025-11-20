@@ -21,6 +21,8 @@ Route::post('/products/{product}/increase', [ProductController::class, 'increase
 
 Route::post('/products/{product}/decrease', [ProductController::class, 'decreaseQuantity'])
     ->name('products.decrease');
+Route::post('/products/{product}/tags', [ProductController::class, 'attachTags'])
+    ->name('products.attachTags');
 
 
 

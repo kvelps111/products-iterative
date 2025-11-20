@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -100,4 +101,25 @@ class ProductController extends Controller
         $product->delete();
         return redirect()->route('products.index');
     }
+
+
+    public function attachTags(Request $request, Product $product)
+{
+    $data = $request->validate([
+        'tags' => 'array',
+        'tags.*' => 'string|max:50',
+    ]);
+
+    $tagIds = [];
+    foreach ($data['tags'] as $tagName) {
+        $tag = Tag::firstOrCreate(['name' => $tagName]);
+        $tagIds[] = $tag->id;
+    }
+
+    $product->tags()->syncWithoutDetaching($tagIds);
+
+    return redirect()->route('products.show', $product)
+        ->with('success', 'Birkas pievienotas produktam!');
+}
+
 }

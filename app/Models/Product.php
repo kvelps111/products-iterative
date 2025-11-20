@@ -10,6 +10,11 @@ class Product extends Model
 {
     use HasFactory;
 
+    public function tags()
+{
+    return $this->belongsToMany(Tag::class);
+}
+
     protected $fillable = [
         'name',
         'quantity',
