@@ -46,22 +46,51 @@ class ProductController extends Controller
     }
 
     public function update(Request $request, Product $product)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'quantity' => 'required|integer|min:0',
-            'description' => 'nullable|string',
-            'expiration_date' => 'nullable|date',
-            'status' => 'required|string|in:active,inactive',
-        ]);
+{
+    $data = $request->validate([
+        'name' => 'required|string|max:255',
+        'quantity' => 'required|integer|min:0',
+        'description' => 'nullable|string',
+        'expiration_date' => 'nullable|date',
+        'status' => 'required|string|in:active,inactive',
+        'tags' => 'nullable|string', // JSON string from hidden input
+    ]);
 
-        $product->fill($data);
-        
-        $product->save();
+    // Update product fields
+    $product->fill($data);
+    $product->save();
 
-        return redirect()->route('products.show', $product)
-            ->with('success', 'Produkts veiksmīgi atjaunināts!');
+    // Handle tags
+    if (!empty($data['tags'])) {
+        // Decode JSON string into array
+        $tagNames = json_decode($data['tags'], true);
+
+        // Safety check: ensure it's an array
+        if (is_array($tagNames)) {
+            $tagIds = [];
+            foreach ($tagNames as $name) {
+                // Trim whitespace and skip empty values
+                $name = trim($name);
+                if ($name === '') continue;
+
+                // Create tag if it doesn't exist
+                $tag = Tag::firstOrCreate(['name' => $name]);
+                $tagIds[] = $tag->id;
+            }
+
+            // Sync product tags (replace old with new)
+            $product->tags()->sync($tagIds);
+        }
+    } else {
+        // If no tags were submitted, detach all
+        $product->tags()->detach();
     }
+
+    return redirect()->route('products.show', $product)
+        ->with('success', 'Produkts veiksmīgi atjaunināts!');
+}
+
+
 
     // 🔹 AJAX endpoints
     public function increaseQuantity(Request $request, Product $product)
@@ -120,6 +149,15 @@ class ProductController extends Controller
 
     return redirect()->route('products.show', $product)
         ->with('success', 'Birkas pievienotas produktam!');
+}
+
+public function removeTag(Request $request, Product $product)
+{
+    $request->validate(['tag' => 'required|string']);
+    $tag = Tag::where('name', $request->tag)->first();
+    if ($tag) $product->tags()->detach($tag->id);
+
+    return response()->json(['success' => true]);
 }
 
 }

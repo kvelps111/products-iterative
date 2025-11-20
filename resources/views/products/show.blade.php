@@ -6,22 +6,26 @@
     <p>Statuss: {{ ucfirst($product->status) }}</p>
 
     <h2>Birkas</h2>
-    @if($product->tags->isEmpty())
-        <p>Šim produktam vēl nav pievienotas birkas.</p>
-    @else
-        <ul>
-            @foreach($product->tags as $tag)
-                <li>{{ $tag->name }}</li>
-            @endforeach
-        </ul>
-    @endif
+<div id="tag-list">
+    @foreach($product->tags as $tag)
+        <span class="tag-item">
+            {{ $tag->name }}
+            <button type="button" class="remove-tag" data-tag="{{ $tag->name }}">×</button>
+        </span>
+    @endforeach
+</div>
 
-    <form action="{{ route('products.attachTags', $product) }}" method="POST" style="margin-top: 1em;">
-        @csrf
-        <label for="tags">Pievienot birkas (komatiem atdalītas):</label><br>
-        <input type="text" name="tags[]" id="tags" placeholder="piem. svaigs, akcija">
-        <button type="submit">Pievienot</button>
-    </form>
+<input type="text" id="tag-input" placeholder="Raksti birku...">
+<ul id="autocomplete-results"></ul>
+
+<form id="update-form" action="{{ route('products.update', $product) }}" method="POST">
+    @csrf
+    @method('PUT')
+    <input type="hidden" name="tags" id="tags-hidden">
+    <button type="submit">Update</button>
+</form>
+
+
 
     <div style="margin-top: 1em;">
         <a href="{{ route('products.edit', $product) }}">Rediģēt</a> |

@@ -24,6 +24,12 @@ Route::post('/products/{product}/decrease', [ProductController::class, 'decrease
 Route::post('/products/{product}/tags', [ProductController::class, 'attachTags'])
     ->name('products.attachTags');
 
+    // Autocomplete meklēšana
+Route::get('/tags/search', [TagController::class, 'search'])->name('tags.search');
+
+// Birku dzēšana no produkta
+Route::post('/products/{product}/tags/remove', [ProductController::class, 'removeTag'])
+    ->name('products.removeTag');
 
 
 

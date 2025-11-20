@@ -1,4 +1,3 @@
-
 /* Global reset */
 * {
     margin: 0;
@@ -44,7 +43,7 @@ body {
     list-style: none;
 }
 
-.sidebar-left li + li {
+.sidebar-left li+li {
     margin-top: 10px;
 }
 
@@ -77,4 +76,89 @@ body {
     justify-content: center;
 }
 
+/* Tag list (birkas) */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 1em 0;
+}
 
+.tag-item {
+    background-color: #e0f0ff;
+    border: 1px solid #007bff;
+    border-radius: 15px;
+    padding: 0.3em 0.8em;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease;
+}
+
+.tag-item:hover {
+    background-color: #d0e8ff;
+}
+
+.tag-item .remove-tag {
+    background: none;
+    border: none;
+    margin-left: 0.5em;
+    cursor: pointer;
+    font-weight: bold;
+    color: #007bff;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.tag-item .remove-tag:hover {
+    color: #0056b3;
+}
+
+/* Autocomplete input */
+.tag-input-wrapper {
+    position: relative;
+    max-width: 300px;
+    margin-bottom: 1em;
+}
+
+#tag-input {
+    width: 100%;
+    padding: 0.5em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#tag-input:focus {
+    border-color: #007bff;
+}
+
+/* Autocomplete dropdown */
+.autocomplete-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 10;
+    max-height: 150px;
+    overflow-y: auto;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.autocomplete-results li {
+    padding: 0.5em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.autocomplete-results li:hover {
+    background-color: #f0f8ff;
+}
