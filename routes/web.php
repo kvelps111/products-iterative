@@ -1,12 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+<<<<<<< HEAD
 use App\Http\Controllers\ProductController;
 
+=======
+>>>>>>> 1aeead6264c7e71d4b8455c93ba195d66e41dec4
 
 Route::get('/', function () {
     return view('welcome');
 });
+<<<<<<< HEAD
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
@@ -33,3 +37,5 @@ Route::post('/products/{product}/tags/remove', [ProductController::class, 'remov
 
 
 
+=======
+>>>>>>> 1aeead6264c7e71d4b8455c93ba195d66e41dec4

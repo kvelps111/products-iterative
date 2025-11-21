@@ -1,4 +1,5 @@
 import './bootstrap';
+<<<<<<< HEAD
 
 /**
  * Daudzuma maiņa (+/-)
@@ -138,3 +139,5 @@ document.addEventListener('DOMContentLoaded', () => {
         renderHidden();
     }
 });
+=======
+>>>>>>> 1aeead6264c7e71d4b8455c93ba195d66e41dec4
